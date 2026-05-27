@@ -49,8 +49,8 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            Saya membangun aplikasi web yang indah dan fungsional, 
-            serta membagikan pengetahuan melalui konten yang inspiratif.
+            Aku latifa, pelajar dari MAN 1 Banda Aceh yang tertarik dengan 
+            teknologi, terutama dalam bidang pengembangan web dan konten kreator.
           </motion.p>
 
           <motion.div
@@ -89,10 +89,10 @@ export default function HeroSection() {
             className="flex items-center justify-center gap-6"
           >
             {[
-              { icon: Github, href: '#', label: 'GitHub' },
-              { icon: Linkedin, href: '#', label: 'LinkedIn' },
-              { icon: Youtube, href: '#', label: 'YouTube' },
-              { icon: Instagram, href: '#', label: 'Instagram' },
+              { icon: Github, href: 'https://github.com/maryamlatifa512-spec/coding-maryam.git', label: 'GitHub' },
+              // { icon: Linkedin, href: '#', label: 'LinkedIn' },
+              { icon: Youtube, href: 'https://www.youtube.com/', label: 'YouTube' },
+              // { icon: Instagram, href: '#', label: 'Instagram' },
             ].map((social) => (
               <motion.a
                 key={social.label}
