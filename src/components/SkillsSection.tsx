@@ -1,26 +1,26 @@
 import { motion } from 'framer-motion';
 
-const skills = {
-  frontend: [
-    { name: 'React', level: 95 },
-    { name: 'TypeScript', level: 90 },
-    { name: 'Next.js', level: 88 },
-    { name: 'Tailwind CSS', level: 95 },
-    { name: 'Vue.js', level: 75 },
+const subjects = {
+  wajib: [
+    { name: 'Matematika 📐', level: 85 },
+    { name: 'Bahasa Indonesia 📖', level: 90 },
+    { name: 'Bahasa Inggris 🌍', level: 80 },
+    { name: 'IPA 🔬', level: 78 },
+    { name: 'IPS 🌏', level: 75 },
   ],
-  backend: [
-    { name: 'Node.js', level: 90 },
-    { name: 'Python', level: 85 },
-    { name: 'PostgreSQL', level: 88 },
-    { name: 'MongoDB', level: 82 },
-    { name: 'GraphQL', level: 78 },
+  favorit: [
+    { name: 'Seni Budaya 🎨', level: 92 },
+    { name: 'Informatika 💻', level: 88 },
+    { name: 'Olahraga 🏃‍♀️', level: 86 },
+    { name: 'Prakarya ✂️', level: 82 },
+    { name: 'PKN 🇮🇩', level: 84 },
   ],
-  tools: [
-    { name: 'Git', level: 95 },
-    { name: 'Docker', level: 80 },
-    { name: 'AWS', level: 75 },
-    { name: 'Figma', level: 85 },
-    { name: 'CI/CD', level: 82 },
+  vibe: [
+    { name: 'Mood Belajar 😴➡️🔥', level: 70 },
+    { name: 'Konsistensi 📅', level: 75 },
+    { name: 'Overthinking 😭', level: 95 },
+    { name: 'Semangat 💪✨', level: 88 },
+    { name: 'Fokus 🎧', level: 78 },
   ],
 };
 
@@ -34,16 +34,17 @@ function SkillBar({ name, level, delay }: { name: string; level: number; delay: 
       className="space-y-2"
     >
       <div className="flex justify-between items-center">
-        <span className="font-medium">{name}</span>
-        <span className="text-sm text-muted-foreground">{level}%</span>
+        <span className="text-pink-600 dark:text-pink-200 font-medium">{name}</span>
+        <span className="text-xs text-pink-400">{level}%</span>
       </div>
-      <div className="h-2 bg-muted rounded-full overflow-hidden">
+
+      <div className="h-2 bg-pink-100/60 dark:bg-pink-400/10 rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: `${level}%` }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: delay + 0.2, ease: 'easeOut' }}
-          className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
+          className="h-full rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-400 shadow-[0_0_10px_rgba(244,114,182,0.4)]"
         />
       </div>
     </motion.div>
@@ -52,85 +53,90 @@ function SkillBar({ name, level, delay }: { name: string; level: number; delay: 
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-20 md:py-32">
+    <section
+      id="skills"
+      className="
+        py-20 md:py-28
+        bg-gradient-to-b from-pink-50/40 to-white
+        dark:from-[#1a0f15] dark:to-[#0f0a0d]
+      "
+    >
       <div className="container mx-auto px-4">
+
+        {/* TITLE */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <span className="text-primary font-medium mb-2 block">Keahlian</span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-            Skills &amp; Teknologi
+          <span className="text-pink-500 font-medium mb-2 block">
+            📚 My Favourite Subjects
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-3 text-gray-700 dark:text-gray-200">
+            Subjects & My Vibe✨
           </h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+          <div className="w-16 h-1 bg-pink-400 mx-auto rounded-full" />
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {/* Frontend */}
+
+          {/* WAJIB */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="p-6 glass rounded-2xl shadow-card hover:shadow-card-hover transition-shadow"
+            className="p-6 rounded-2xl bg-white/70 dark:bg-white/5 backdrop-blur border border-pink-200/40 dark:border-pink-400/20 shadow-xl hover:scale-[1.02] transition"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-primary/10">
-                <span className="text-2xl">🎨</span>
-              </div>
-              <h3 className="font-display text-xl font-bold">Frontend</h3>
-            </div>
+            <h3 className="text-lg font-semibold mb-4 text-pink-500">
+              📘 Mapel Wajib
+            </h3>
+
             <div className="space-y-4">
-              {skills.frontend.map((skill, index) => (
-                <SkillBar key={skill.name} {...skill} delay={index * 0.1} />
+              {subjects.wajib.map((item, i) => (
+                <SkillBar key={item.name} {...item} delay={i * 0.1} />
               ))}
             </div>
           </motion.div>
 
-          {/* Backend */}
+          {/* FAVORIT */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="p-6 glass rounded-2xl shadow-card hover:shadow-card-hover transition-shadow"
+            transition={{ delay: 0.1 }}
+            className="p-6 rounded-2xl bg-white/70 dark:bg-white/5 backdrop-blur border border-pink-200/40 dark:border-pink-400/20 shadow-xl hover:scale-[1.02] transition"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-primary/10">
-                <span className="text-2xl">⚙️</span>
-              </div>
-              <h3 className="font-display text-xl font-bold">Backend</h3>
-            </div>
+            <h3 className="text-lg font-semibold mb-4 text-pink-500">
+              💖 Favoritku
+            </h3>
+
             <div className="space-y-4">
-              {skills.backend.map((skill, index) => (
-                <SkillBar key={skill.name} {...skill} delay={index * 0.1} />
+              {subjects.favorit.map((item, i) => (
+                <SkillBar key={item.name} {...item} delay={i * 0.1} />
               ))}
             </div>
           </motion.div>
 
-          {/* Tools */}
+          {/* VIBE */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="p-6 glass rounded-2xl shadow-card hover:shadow-card-hover transition-shadow"
+            transition={{ delay: 0.2 }}
+            className="p-6 rounded-2xl bg-white/70 dark:bg-white/5 backdrop-blur border border-pink-200/40 dark:border-pink-400/20 shadow-xl hover:scale-[1.02] transition"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-primary/10">
-                <span className="text-2xl">🛠️</span>
-              </div>
-              <h3 className="font-display text-xl font-bold">Tools &amp; Lainnya</h3>
-            </div>
+            <h3 className="text-lg font-semibold mb-4 text-pink-500">
+              🌸 Study Vibes
+            </h3>
+
             <div className="space-y-4">
-              {skills.tools.map((skill, index) => (
-                <SkillBar key={skill.name} {...skill} delay={index * 0.1} />
+              {subjects.vibe.map((item, i) => (
+                <SkillBar key={item.name} {...item} delay={i * 0.1} />
               ))}
             </div>
           </motion.div>
+
         </div>
       </div>
     </section>
