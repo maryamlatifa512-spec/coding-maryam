@@ -1,88 +1,139 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Video, Coffee, Rocket } from 'lucide-react';
 
 export default function AboutSection() {
-  const stats = [
-    { icon: Code2, value: '50+', label: 'Projects Selesai' },
-    { icon: Video, value: '100+', label: 'Video Konten' },
-    { icon: Coffee, value: '1000+', label: 'Cangkir Kopi' },
-    { icon: Rocket, value: '5+', label: 'Tahun Pengalaman' },
+  const [open, setOpen] = useState<number | null>(0);
+
+  const accordionData = [
+    {
+      title: '👩‍💻 Tentang Aku',
+      content:
+        'Hai! aku Latifa Maryam, pelajar MAN 1 Banda Aceh yang lagi penasaran banget sama dunia coding 💻. Awalnya cuma coba-coba, tapi makin ke sini malah jadi suka dan pengen belajar lebih dalam lagi 🚀',
+    },
+    {
+      title: '🌱 Perjalanan',
+      content:
+        'Aku masih di tahap belajar, kadang ngerti 🤓 kadang juga bingung 😵‍💫. Tapi dari situ aku pelan-pelan mulai paham dan nikmatin prosesnya ✨',
+    },
+    {
+      title: '🎯 Kehidupan & Cita-cita',
+      content:
+        'Aku lahir di Banda Aceh, 14 Oktober 2010 🎂. Aku suka banget berenang 🏊‍♀️ dan itu jadi salah satu hobiku. Cita-citaku pengen jadi POLWAN 🚓 yang kuat dan membanggakan 💪',
+    },
   ];
 
   return (
-    <section id="about" className="py-20 md:py-32 bg-muted/30">
+    <section id="about" className="py-20 md:py-28 bg-gradient-to-b from-pink-50/40 to-white dark:from-[#1a0f15] dark:to-[#0f0a0d]">
       <div className="container mx-auto px-4">
+
+        {/* TITLE */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <span className="text-primary font-medium mb-2 block">Tentang Saya</span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-            Mengenal Lebih Dekat
+          <span className="text-pink-500 font-medium mb-2 block">
+            💖 About Me
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-3 text-gray-700 dark:text-gray-200">
+            Know Me Better👀
           </h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+          <div className="w-16 h-1 bg-pink-400 mx-auto rounded-full" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-10 items-center max-w-6xl mx-auto">
+
+          {/* FOTO PORTRAIT LEBIH PADAT */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
           >
-            <div className="relative">
-              <div className="aspect-square rounded-2xl overflow-hidden glass shadow-card">
-                <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  <span className="text-8xl">👨‍💻</span>
+            <div className="relative flex justify-center">
+
+              <div className="relative group">
+
+                {/* GLOW */}
+                <div className="absolute -inset-4 bg-gradient-to-tr from-pink-300 via-fuchsia-300 to-purple-300 opacity-30 blur-2xl rounded-[2rem] group-hover:opacity-50 transition duration-500" />
+
+                {/* FRAME */}
+                <div className="relative rounded-[2rem] overflow-hidden border border-pink-200/40 dark:border-pink-400/20 bg-white/60 dark:bg-white/5 backdrop-blur-xl shadow-2xl">
+
+                  <img
+                    src="/fotolatifa2.jpg"
+                    alt="profile"
+                    className="w-64 h-80 md:w-72 md:h-[24rem] object-cover transition duration-500 group-hover:scale-105"
+                  />
+
+                  {/* overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
                 </div>
+
+                {/* ring */}
+                <div className="absolute inset-0 rounded-[2rem] border border-pink-300/30 pointer-events-none" />
+
               </div>
-              <div className="absolute -bottom-6 -right-6 p-4 glass rounded-xl shadow-card">
-                <p className="font-display font-bold text-2xl text-gradient">5+ Tahun</p>
-                <p className="text-sm text-muted-foreground">Pengalaman</p>
-              </div>
+
             </div>
           </motion.div>
 
+          {/* ACCORDION + BIO */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
+            className="space-y-5"
           >
-            <h3 className="font-display text-2xl md:text-3xl font-bold">
-              Passionate Developer &amp; Creator
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Saya adalah seorang Fullstack Web Developer dengan passion yang kuat dalam menciptakan 
-              solusi digital yang inovatif. Dengan pengalaman lebih dari 5 tahun, saya telah 
-              membantu berbagai klien dan perusahaan dalam mewujudkan ide-ide mereka menjadi 
-              aplikasi web yang powerful dan user-friendly.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Selain coding, saya juga aktif sebagai Content Creator, berbagi pengetahuan 
-              tentang pemrograman dan teknologi melalui berbagai platform. Saya percaya bahwa 
-              berbagi ilmu adalah cara terbaik untuk terus belajar dan berkembang.
-            </p>
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="p-4 glass rounded-xl text-center hover:shadow-card-hover transition-shadow"
+
+            {/* ACCORDION */}
+            {accordionData.map((item, index) => (
+              <div
+                key={index}
+                className="rounded-xl border border-pink-200/40 dark:border-pink-400/20 bg-white/70 dark:bg-white/5 backdrop-blur"
+              >
+                <button
+                  onClick={() => setOpen(open === index ? null : index)}
+                  className="w-full text-left px-4 py-3 flex justify-between items-center"
                 >
-                  <stat.icon className="h-6 w-6 text-primary mx-auto mb-2" />
-                  <p className="font-display text-2xl font-bold">{stat.value}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <span className="font-medium text-pink-600 dark:text-pink-300">
+                    {item.title}
+                  </span>
+                  <span className="text-pink-400">
+                    {open === index ? '−' : '+'}
+                  </span>
+                </button>
+
+                <motion.div
+                  initial={false}
+                  animate={{
+                    height: open === index ? 'auto' : 0,
+                    opacity: open === index ? 1 : 0,
+                  }}
+                  transition={{ duration: 0.4 }}
+                  className="overflow-hidden px-4"
+                >
+                  <p className="pb-4 text-pink-700/80 dark:text-pink-200/80 leading-relaxed">
+                    {item.content}
+                  </p>
                 </motion.div>
-              ))}
+              </div>
+            ))}
+
+            {/* BIO */}
+            <div className="mt-6 p-5 rounded-xl bg-pink-100/60 dark:bg-pink-400/10 backdrop-blur border border-pink-200/40 dark:border-pink-400/20 shadow-sm">
+              <h4 className="font-semibold text-pink-600 dark:text-pink-300 mb-2">
+                📌 Biografi Singkat
+              </h4>
+              <p className="text-pink-700/80 dark:text-pink-200/80 text-sm leading-relaxed">
+                Nama: Latifa Maryam <br />
+                Lahir: Banda Aceh, 14 Oktober 2010 🎂 <br />
+                Hobi: Berenang 🏊‍♀️ <br />
+                Cita-cita: Menjadi POLWAN 🚓 <br />
+                Status: Pelajar ✨
+              </p>
             </div>
+
           </motion.div>
         </div>
       </div>

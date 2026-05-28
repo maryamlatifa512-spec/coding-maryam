@@ -47,6 +47,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
     return () => window.removeEventListener('resize', handleResize);
   }, [active]);
 
+  // ✅ FIXED OBSERVER
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
 
@@ -55,8 +56,11 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
       if (!section) return;
 
       const observer = new IntersectionObserver(
-        ([entry]) => {
+        (entries) => {
+          const entry = entries[0];
+
           if (!entry.isIntersecting) return;
+
           if (targetRef.current && targetRef.current !== item.href) return;
 
           setActive(item.href);
@@ -66,7 +70,10 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
             targetRef.current = null;
           }
         },
-        { rootMargin: '-40% 0px -40% 0px' }
+        {
+          threshold: 0.6,
+          rootMargin: '0px 0px -10% 0px',
+        }
       );
 
       observer.observe(section);
@@ -84,7 +91,8 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
     setActive(href);
     updatePosition(index);
 
-    el.scrollIntoView({ behavior: 'smooth' });
+    // ✅ FIX SCROLL
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   return (

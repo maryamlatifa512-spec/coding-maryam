@@ -7,14 +7,24 @@ export default function HeroSection() {
   const scrollToAbout = () => {
     const element = document.querySelector('#about');
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero">
+    <section
+      id="home"
+      className="
+        relative min-h-screen flex items-center justify-center overflow-hidden
+        bg-gradient-to-b from-pink-50/40 to-white
+        dark:from-[#1a0f15] dark:to-[#0f0a0d]
+      "
+    >
       <ThreeScene />
-      
+
+      {/* glow halus biar ga flat */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(244,114,182,0.15),transparent_60%)] pointer-events-none" />
+
       <div className="container mx-auto px-4 relative z-10">
         
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10">
@@ -28,7 +38,7 @@ export default function HeroSection() {
           >
             <div className="relative group">
               <img
-                src="/profile.jpg"
+                src="/fotolatifa1.jpg"
                 alt="profile"
                 className="w-56 h-72 md:w-64 md:h-80 object-cover rounded-2xl shadow-2xl transition duration-500 group-hover:scale-[1.03]"
               />
@@ -131,7 +141,7 @@ export default function HeroSection() {
               </a>
 
               <a
-                href="https://www.youtube.com/2"
+                href="https://www.youtube.com/"
                 target="_blank"
                 className="p-2.5 rounded-full bg-pink-100/70 dark:bg-pink-400/10 backdrop-blur hover:scale-110 hover:shadow-[0_0_15px_rgba(244,114,182,0.4)] transition"
               >
