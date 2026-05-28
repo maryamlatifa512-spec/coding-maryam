@@ -90,17 +90,17 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   return (
     <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
 
-      {/* SOFT NEON GLOW (GRAY TONE ONLY) */}
-      <div className="absolute inset-0 blur-3xl opacity-20 bg-neutral-400/20 rounded-full pointer-events-none" />
+      {/* SOFT GLOW */}
+      <div className="absolute inset-0 blur-3xl opacity-30 bg-pink-300/30 rounded-full pointer-events-none" />
 
       <div
         className={`
           relative flex items-center gap-2 px-3 py-2
           rounded-full backdrop-blur-xl border
-          transition shadow-xl
+          transition-all duration-500 ease-out shadow-xl
           ${isDark
-            ? 'bg-neutral-900/80 border-white/10'
-            : 'bg-white/80 border-black/10'
+            ? 'bg-pink-500/10 border-pink-300/20'
+            : 'bg-white/80 border-pink-200/50'
           }
         `}
       >
@@ -108,20 +108,28 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
         {/* NAV */}
         <div className="relative flex items-center">
 
-          {/* ACTIVE PILL (GRAY + NEON SHADOW ONLY) */}
+          {/* ACTIVE PILL */}
           <motion.div
             className="absolute top-0 bottom-0 rounded-full"
             animate={{
               left: position.left,
               width: position.width,
+              opacity: 1,
+              scale: 1,
             }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{
+              type: 'spring',
+              stiffness: 180,
+              damping: 25,
+              mass: 0.8,
+            }}
           >
             <div
               className={`
                 w-full h-full rounded-full
-                ${isDark ? 'bg-white/5' : 'bg-black/5'}
-                shadow-[0_0_10px_rgba(120,120,120,0.25),0_0_20px_rgba(120,120,120,0.15),inset_0_0_8px_rgba(255,255,255,0.2)]
+                ${isDark ? 'bg-pink-400/20' : 'bg-pink-200/40'}
+                shadow-[0_0_12px_rgba(244,114,182,0.35),0_0_25px_rgba(244,114,182,0.25),0_0_45px_rgba(244,114,182,0.2),inset_0_0_8px_rgba(255,255,255,0.25)]
+                transition-all duration-500
               `}
             />
           </motion.div>
@@ -133,15 +141,13 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
               onClick={() => scrollToSection(item.href, index)}
               className={`
                 relative px-3 py-1.5 text-sm font-medium
-                transition-all duration-300
+                transition-all duration-500 ease-out
                 ${
                   active === item.href
-                    ? isDark
-                      ? 'text-white'
-                      : 'text-black'
+                    ? 'text-pink-500 dark:text-pink-300 font-semibold scale-105'
                     : isDark
-                      ? 'text-white/60 hover:text-white/90'
-                      : 'text-black/60 hover:text-black/90'
+                      ? 'text-white/70 hover:text-white hover:scale-105'
+                      : 'text-black/70 hover:text-black hover:scale-105'
                 }
               `}
             >
@@ -151,34 +157,36 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
         </div>
 
         {/* divider */}
-        <div className={`w-px h-4 mx-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+        <div className={`w-px h-4 mx-1 transition-all duration-500 ${isDark ? 'bg-pink-300/20' : 'bg-pink-300/40'}`} />
 
         {/* theme toggle */}
         <button
           onClick={toggleTheme}
           className={`
-            p-1.5 rounded-full transition
-            ${isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'}
+            p-1.5 rounded-full transition-all duration-500
+            ${isDark ? 'hover:bg-pink-300/10' : 'hover:bg-pink-200/40'}
           `}
         >
           <AnimatePresence mode="wait">
             {isDark ? (
               <motion.div
                 key="sun"
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
+                initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
+                animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.4 }}
               >
-                <Sun className="w-4 h-4 text-white/70" />
+                <Sun className="w-4 h-4 text-pink-200" />
               </motion.div>
             ) : (
               <motion.div
                 key="moon"
-                initial={{ rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: -90, opacity: 0 }}
+                initial={{ rotate: 90, opacity: 0, scale: 0.8 }}
+                animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                exit={{ rotate: -90, opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.4 }}
               >
-                <Moon className="w-4 h-4 text-black/60" />
+                <Moon className="w-4 h-4 text-pink-500" />
               </motion.div>
             )}
           </AnimatePresence>
